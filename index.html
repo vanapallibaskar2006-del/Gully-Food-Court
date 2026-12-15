@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Gully Food Court | Order Online</title>
+  <meta name="description" content="Explore the menu and order delicious food from Gully Food Court.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon">✦</span>
+        <span>
+          <strong>GULLY</strong>
+          <small>FOOD COURT</small>
+        </span>
+      </a>
+
+      <div class="header-contact">
+        <span>Good Food • Good Mood</span>
+        <a href="tel:6305048852">☎ 6305048852</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-decoration">✦ ✧ ✦</div>
+    <p class="eyebrow">WELCOME TO</p>
+    <h1>Gully Food Court</h1>
+    <p class="hero-tagline">Bite It Your Way...</p>
+    <p class="hero-description">
+      Delicious food, unforgettable flavours and a little happiness
+      in every bite.
+    </p>
+
+    <div class="hero-divider">
+      <span>❖</span>
+    </div>
+
+    <p class="hero-note">Explore our menu and place your order</p>
+  </section>
+
+  <!-- ORDER DETAILS -->
+  <main class="main-content">
+
+    <section class="order-details">
+      <div>
+        <span class="section-kicker">YOUR DINING EXPERIENCE</span>
+        <h2>Let's get your order started</h2>
+        <p>Enter your table number before adding your order.</p>
+      </div>
+
+      <div class="table-input-wrap">
+        <label for="table-number">Table Number</label>
+        <input
+          type="text"
+          id="table-number"
+          placeholder="Enter table number"
+          maxlength="10"
+          autocomplete="off"
+        >
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="menu-section">
+      <div class="menu-heading">
+        <div>
+          <span class="section-kicker">FRESHLY PREPARED FOR YOU</span>
+          <h2>Our Menu</h2>
+          <p>Choose your favourites from our kitchen.</p>
+        </div>
+
+        <div class="menu-symbol">❖</div>
+      </div>
+
+      <!-- SEARCH -->
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search dishes..."
+          autocomplete="off"
+        >
+      </div>
+
+      <!-- CATEGORY FILTERS -->
+      <div class="category-list" id="category-list"></div>
+
+      <!-- MENU ITEMS -->
+      <div class="menu-grid" id="menu-grid"></div>
+
+      <div class="empty-menu" id="empty-menu" hidden>
+        <span>🍽️</span>
+        <h3>No dishes found</h3>
+        <p>Try searching for another item.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING CART BUTTON -->
+  <button class="cart-float" id="cart-button" type="button">
+    <span class="cart-icon">🛒</span>
+    <span>Your Cart</span>
+    <span class="cart-count" id="cart-count">0</span>
+  </button>
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- CART SIDEBAR -->
+  <aside class="cart-sidebar" id="cart-sidebar" aria-label="Shopping cart">
+
+    <div class="cart-header">
+      <div>
+        <span class="section-kicker">YOUR SELECTION</span>
+        <h2>Your Cart</h2>
+      </div>
+      <button class="icon-button" id="close-cart" aria-label="Close cart">✕</button>
+    </div>
+
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty">
+        <span>🛍️</span>
+        <h3>Your cart is empty</h3>
+        <p>Add some delicious dishes to get started.</p>
+      </div>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total Amount</span>
+        <strong id="cart-total">₹0</strong>
+      </div>
+      <button class="primary-button full-button" id="checkout-button" type="button">
+        Proceed to Order
+      </button>
+      <p class="cart-footnote">Your order will be prepared after restaurant confirmation.</p>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT MODAL -->
+  <section class="checkout-modal" id="checkout-modal" aria-label="Order summary">
+
+    <div class="checkout-header">
+      <div>
+        <span class="section-kicker">ALMOST THERE</span>
+        <h2>Order Summary</h2>
+      </div>
+      <button class="icon-button" id="close-checkout" aria-label="Close checkout">✕</button>
+    </div>
+
+    <div class="checkout-details">
+      <div class="checkout-info">
+        <span>Restaurant</span>
+        <strong>Gully Food Court</strong>
+      </div>
+
+      <div class="checkout-info">
+        <span>Table Number</span>
+        <strong id="checkout-table">-</strong>
+      </div>
+
+      <div class="checkout-info">
+        <span>Customer Name</span>
+        <input
+          type="text"
+          id="customer-name"
+          placeholder="Enter your name (optional)"
+          maxlength="60"
+        >
+      </div>
+    </div>
+
+    <div class="checkout-items" id="checkout-items"></div>
+
+    <div class="checkout-total">
+      <span>Grand Total</span>
+      <strong id="checkout-total">₹0</strong>
+    </div>
+
+    <button class="whatsapp-button" id="whatsapp-button" type="button">
+      <span>☏</span>
+      Order on WhatsApp
+    </button>
+
+    <p class="whatsapp-note">
+      WhatsApp will open with your order details. Please press Send
+      in WhatsApp to share your order with the restaurant.
+    </p>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-brand">GULLY FOOD COURT</div>
+    <p>Good Food • Good Mood</p>
+    <a href="tel:6305048852">Contact: 6305048852</a>
+    <div class="footer-bottom">© 2026 Gully Food Court. All rights reserved.</div>
+  </footer>
+
+  <script src="js/menu.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
